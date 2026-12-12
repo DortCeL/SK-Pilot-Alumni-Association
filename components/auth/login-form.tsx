@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { FormField, inputClassName } from "@/components/ui/form-field";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Spinner } from "@/components/ui/spinner";
 import { useMessages } from "@/components/language";
 
@@ -57,9 +58,7 @@ export function LoginForm({ registered }: Props) {
       </FormField>
 
       <FormField label={m.password} required>
-        <input
-          className={inputClassName}
-          type="password"
+        <PasswordInput
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           autoComplete="current-password"

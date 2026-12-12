@@ -25,6 +25,7 @@ import {
   inputClassName,
   sectionClassName,
 } from "@/components/ui/form-field";
+import { PasswordInput } from "@/components/ui/password-input";
 import { ImageUploadField } from "@/components/alumni/image-upload-field";
 import type { AlumniRegistrationInput } from "@/lib/validations/alumni";
 
@@ -441,9 +442,7 @@ export function AlumniFormFields({
                 hint={m.passwordHint}
                 error={errors.password?.message}
               >
-                <input
-                  className={inputClassName}
-                  type="password"
+                <PasswordInput
                   autoComplete="new-password"
                   {...register("password")}
                 />
@@ -453,9 +452,7 @@ export function AlumniFormFields({
                 required
                 error={errors.confirmPassword?.message}
               >
-                <input
-                  className={inputClassName}
-                  type="password"
+                <PasswordInput
                   autoComplete="new-password"
                   {...register("confirmPassword")}
                 />
