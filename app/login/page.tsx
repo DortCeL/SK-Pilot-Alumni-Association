@@ -1,13 +1,18 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { LogIn } from "lucide-react";
 import { LoginForm } from "@/components/auth/login-form";
 import { getMessages } from "@/lib/i18n";
+import { getCurrentUser } from "@/lib/session";
 
 type PageProps = {
   searchParams: Promise<{ registered?: string }>;
 };
 
 export default async function LoginPage({ searchParams }: PageProps) {
+  const user = await getCurrentUser();
+  if (user) redirect(user.role === "admin" ? "/admin" : "/dashboard");
+
   const params = await searchParams;
   const registered = params.registered === "1";
   const m = await getMessages();

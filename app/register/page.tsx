@@ -1,8 +1,13 @@
+import { redirect } from "next/navigation";
 import { UserRound } from "lucide-react";
 import { RegistrationForm } from "@/components/alumni/registration-form";
 import { getMessages } from "@/lib/i18n";
+import { getCurrentUser } from "@/lib/session";
 
 export default async function RegisterPage() {
+  const user = await getCurrentUser();
+  if (user) redirect(user.role === "admin" ? "/admin" : "/dashboard");
+
   const m = await getMessages();
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10">
