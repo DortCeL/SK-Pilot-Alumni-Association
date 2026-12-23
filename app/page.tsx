@@ -11,7 +11,7 @@ export default async function Home() {
     <main>
       <section className="relative isolate min-h-[calc(100dvh-4.5rem)] overflow-hidden">
         <Image
-          src="/hero-school.jpg"
+          src="/backgroundImage.jpeg"
           alt=""
           fill
           priority
